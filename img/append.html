@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button id="btn">click me</button>
+    <button id="btnn">click meo</button>
+    <button id="btnnn">click meow</button>
+
+    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Modi error maxime quidem explicabo voluptatem soluta
+        nisi ex doloribus, cumque officia aspernatur minima quaerat quasi ducimus atque dicta unde odio aliquid?</p>
+    <script>
+        // let container = document.getElementById("container");
+        // console.log(container)
+
+        // let p1 = document.createElement("p");
+        // p1.textContent = "Paragraph 1";
+        // p1.style.backgroundColor = "red"
+        // console.log(p1)
+
+        // let p2 = document.createElement("p");
+        // p2.textContent = "Paragraph 2";
+        // p2.style.backgroundColor = "yellow"
+        // console.log(p2)
+
+        // let p3 = document.createElement("p");
+        // p3.textContent = "Paragraph 3";
+        // p3.style.backgroundColor = "pink"
+        // console.log(p3)
+
+        // let p4 = document.createElement("p");
+        // p4.textContent = "Paragraph 4";
+        // p4.style.backgroundColor = "grey"
+        // console.log(p4)
+
+        // container.append("append", p1, p2, p3, p4);
+        // container.appendChild(p4)
+
+        let btn = document.getElementById("btn")
+        let btnn = document.getElementById("btnn")
+        let btnnn = document.getElementById("btnnn")
+
+
+        btn.addEventListener("click", function () {
+            document.body.style.backgroundColor = "brown";
+            document.body.style.fontSize = "30px"
+            document.body.style.color = "yellow"
+        });
+
+        btnn.addEventListener("click", function () {
+            document.body.style.backgroundColor = "nude";
+            document.body.style.fontSize = "50px"
+            document.body.style.color = "red"
+        });
+
+        btnnn.addEventListener("click", function () {
+            document.body.style.backgroundColor = "grey";
+            document.body.style.fontSize = "10px"
+            document.body.style.color = "pink"
+        });
+
+
+    </script>
+</body>
+
+</html>

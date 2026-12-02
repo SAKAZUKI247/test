@@ -1,0 +1,461 @@
+/* =====================================================================
+   CALCULATOR APP: STYLES
+   Sections:
+     1. Sizing variables (scale with screen height so nothing overflows)
+     2. Theme colours (3 themes)
+     3. Reset & base
+     4. Layout (page + calculator wrapper)
+     5. Header (title + theme switch)
+     6. Screen (display)
+     7. Keypad & keys
+     8. Key active states (hover, focus, pressed)
+     9. Footer / attribution
+    10. Responsive tweaks
+    11. Reduced motion
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. SIZING VARIABLES
+   Everything is sized with clamp(min, vh-based, max) so the calculator
+   shrinks on short screens and always fits in the middle of the viewport.
+   ===================================================================== */
+:root {
+  --key-h: clamp(40px, 8.4vh, 64px);
+  /* key height */
+  --gap: clamp(10px, 2.2vh, 24px);
+  /* space between keys / sections */
+  --pad: clamp(14px, 3vh, 32px);
+  /* padding inside keypad & screen */
+  --screen-h: clamp(64px, 13vh, 128px);
+  /* display height */
+
+  --key-fs: clamp(1.4rem, min(4.6vh, 9vw), 2.5rem);
+  /* number key font */
+  --key-fs-sm: clamp(1rem, min(3.2vh, 6vw), 1.75rem);
+  /* DEL / RESET / = font */
+  --screen-fs: clamp(2rem, min(7.2vh, 10vw), 3.5rem);
+  /* display font */
+}
+
+
+/* =====================================================================
+   2. THEME COLOURS
+   Switched by the data-theme attribute on <html> (set in JavaScript)
+   ===================================================================== */
+
+/* ----- Theme 1 (default) ----- */
+:root,
+[data-theme="1"] {
+  --bg: hsl(222, 26%, 31%);
+  --panel: hsl(223, 31%, 20%);
+  --screen: hsl(224, 36%, 15%);
+  --text: hsl(0, 0%, 100%);
+  --thumb: hsl(6, 63%, 50%);
+
+  --num-bg: hsl(30, 25%, 89%);
+  --num-sh: hsl(28, 16%, 65%);
+  --num-text: hsl(221, 14%, 31%);
+  --num-hover: hsl(0, 0%, 100%);
+
+  --sec-bg: hsl(225, 21%, 49%);
+  --sec-sh: hsl(224, 28%, 35%);
+  --sec-text: hsl(0, 0%, 100%);
+  --sec-hover: hsl(223, 59%, 73%);
+
+  --eq-bg: hsl(6, 63%, 50%);
+  --eq-sh: hsl(6, 70%, 34%);
+  --eq-text: hsl(0, 0%, 100%);
+  --eq-hover: hsl(6, 93%, 71%);
+}
+
+/* ----- Theme 2 (light) ----- */
+[data-theme="2"] {
+  --bg: hsl(0, 0%, 90%);
+  --panel: hsl(0, 5%, 81%);
+  --screen: hsl(0, 0%, 93%);
+  --text: hsl(60, 10%, 19%);
+  --thumb: hsl(25, 98%, 40%);
+
+  --num-bg: hsl(45, 7%, 89%);
+  --num-sh: hsl(35, 11%, 61%);
+  --num-text: hsl(60, 10%, 19%);
+  --num-hover: hsl(0, 0%, 100%);
+
+  --sec-bg: hsl(185, 42%, 37%);
+  --sec-sh: hsl(185, 58%, 25%);
+  --sec-text: hsl(0, 0%, 100%);
+  --sec-hover: hsl(185, 41%, 55%);
+
+  --eq-bg: hsl(25, 98%, 40%);
+  --eq-sh: hsl(25, 99%, 27%);
+  --eq-text: hsl(0, 0%, 100%);
+  --eq-hover: hsl(25, 100%, 61%);
+}
+
+/* ----- Theme 3 (purple / neon) ----- */
+[data-theme="3"] {
+  --bg: hsl(268, 75%, 9%);
+  --panel: hsl(268, 71%, 12%);
+  --screen: hsl(268, 71%, 12%);
+  --text: hsl(52, 100%, 62%);
+  --thumb: hsl(176, 100%, 44%);
+
+  --num-bg: hsl(268, 47%, 21%);
+  --num-sh: hsl(290, 70%, 36%);
+  --num-text: hsl(52, 100%, 62%);
+  --num-hover: hsl(268, 54%, 45%);
+
+  --sec-bg: hsl(281, 89%, 26%);
+  --sec-sh: hsl(285, 91%, 52%);
+  --sec-text: hsl(0, 0%, 100%);
+  --sec-hover: hsl(280, 56%, 45%);
+
+  --eq-bg: hsl(176, 100%, 44%);
+  --eq-sh: hsl(177, 92%, 70%);
+  --eq-text: hsl(198, 20%, 13%);
+  --eq-hover: hsl(177, 100%, 79%);
+}
+
+
+/* =====================================================================
+   3. RESET & BASE
+   ===================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* Visually hidden but readable by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* =====================================================================
+   4. LAYOUT: centres the calculator in the middle of the screen
+   ===================================================================== */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* real visible height on mobile browsers */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* vertical centring */
+  gap: var(--gap);
+  padding: clamp(10px, 2vh, 32px) 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.calc {
+  width: 100%;
+  max-width: 540px;
+}
+
+
+/* =====================================================================
+   5. HEADER: "calc" title + theme switch
+   ===================================================================== */
+.calc__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--gap);
+}
+
+.calc__title {
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+/* ----- Theme switch wrapper + "THEME" label ----- */
+.theme {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.theme__label {
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding-bottom: 5px;
+}
+
+/* ----- The 1 2 3 numbers above the switch ----- */
+.switch {
+  border: 0;
+  min-width: 0;
+  width: 71px;
+}
+
+.switch__nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  font-size: .75rem;
+  margin-bottom: 4px;
+}
+
+/* ----- Switch track + invisible radio buttons on top of it ----- */
+.switch__track {
+  position: relative;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--panel);
+  transition: background-color .25s ease;
+}
+
+.switch__track input {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 33.333%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.switch__track input:nth-child(1) {
+  left: 0;
+}
+
+.switch__track input:nth-child(2) {
+  left: 33.333%;
+}
+
+.switch__track input:nth-child(3) {
+  left: 66.666%;
+}
+
+/* ----- The moving round thumb ----- */
+.switch__thumb {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--thumb);
+  transition: left .2s ease, background-color .2s ease;
+}
+
+[data-theme="2"] .switch__thumb {
+  left: calc(50% - 8px);
+}
+
+[data-theme="3"] .switch__thumb {
+  left: calc(100% - 21px);
+}
+
+/* ----- Switch active states ----- */
+.switch__track:hover .switch__thumb {
+  filter: brightness(1.25);
+}
+
+.switch__track:has(input:focus-visible) {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+
+/* =====================================================================
+   6. SCREEN: the display
+   ===================================================================== */
+.screen {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: var(--screen-h);
+  padding: 0 var(--pad);
+  margin-bottom: var(--gap);
+  border-radius: 10px;
+  background: var(--screen);
+  overflow: hidden;
+  transition: background-color .25s ease;
+}
+
+.screen__value {
+  font-size: var(--screen-fs);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* Smaller text for long numbers so they never overflow the screen */
+.screen__value[data-size="long"] {
+  font-size: calc(var(--screen-fs) * .75);
+}
+
+.screen__value[data-size="xlong"] {
+  font-size: calc(var(--screen-fs) * .5);
+}
+
+.screen__value[data-size="xxlong"] {
+  font-size: calc(var(--screen-fs) * .34);
+}
+
+
+/* =====================================================================
+   7. KEYPAD & KEYS
+   ===================================================================== */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  padding: var(--pad);
+  border-radius: 10px;
+  background: var(--panel);
+  transition: background-color .25s ease;
+}
+
+/* ----- Base key (number & operator keys) ----- */
+.key {
+  --k-bg: var(--num-bg);
+  --k-sh: var(--num-sh);
+  --k-text: var(--num-text);
+  --k-hover: var(--num-hover);
+
+  height: var(--key-h);
+  border: 0;
+  border-radius: 8px;
+  background: var(--k-bg);
+  color: var(--k-text);
+  font-size: var(--key-fs);
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--k-sh);
+  /* the 3D "bottom edge" */
+  transition: background-color .15s ease, transform .08s ease, box-shadow .08s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ----- DEL & RESET keys ----- */
+.key--sec {
+  --k-bg: var(--sec-bg);
+  --k-sh: var(--sec-sh);
+  --k-text: var(--sec-text);
+  --k-hover: var(--sec-hover);
+  font-size: var(--key-fs-sm);
+}
+
+/* ----- Equals key ----- */
+.key--eq {
+  --k-bg: var(--eq-bg);
+  --k-sh: var(--eq-sh);
+  --k-text: var(--eq-text);
+  --k-hover: var(--eq-hover);
+  font-size: var(--key-fs-sm);
+}
+
+/* ----- RESET and = take two columns each ----- */
+.key--wide {
+  grid-column: span 2;
+}
+
+
+/* =====================================================================
+   8. KEY ACTIVE STATES
+   ===================================================================== */
+
+/* Hover (only on devices that have a real mouse, so touch doesn't get stuck) */
+@media (hover: hover) {
+  .key:hover {
+    background: var(--k-hover);
+  }
+}
+
+/* Keyboard focus */
+.key:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* Pressed (mouse/touch click, or key pressed on the real keyboard) */
+.key:active,
+.key.is-pressed {
+  background: var(--k-hover);
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--k-sh);
+}
+
+
+/* =====================================================================
+   9. FOOTER / ATTRIBUTION
+   ===================================================================== */
+.attribution {
+  font-size: .6875rem;
+  text-align: center;
+  font-weight: 400;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+[data-theme="3"] .attribution a {
+  color: var(--thumb);
+}
+
+
+/* =====================================================================
+   10. RESPONSIVE TWEAKS
+   ===================================================================== */
+
+/* Small phones */
+@media (max-width: 480px) {
+  .key {
+    border-radius: 6px;
+  }
+
+  .theme {
+    gap: 18px;
+  }
+}
+
+/* Very small phones (320px wide) */
+@media (max-width: 360px) {
+  body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .theme {
+    gap: 12px;
+  }
+}
+
+
+/* =====================================================================
+   11. REDUCED MOTION: respect users who turn animations off
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

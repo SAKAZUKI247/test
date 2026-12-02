@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!--task1 html-->
+    <h1 id="heading">Welcome to JavaScript</h1>
+    <!--task2 html-->
+    <p class="description">first paragraph</p>
+    <p class="description">second paragraph</p>
+    <p class="description">third paragraph</p>
+    <!--task3 html-->
+    <ul>
+        <li>HTML</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+    </ul>
+    <!--task4 html-->
+    <div class="container">
+        <h2>About Us</h2>
+        <p>We build amazing websites</p>
+    </div>
+    <!--task5 html-->
+    <button class="btn">Home</button>
+    <button class="btn">About</button>
+    <button class="btn">Contact</button>
+    <!--task6 html-->
+    <h1 id="title">Old heading</h1>
+    <!--task7 html-->
+    <div id="content">
+        <p>Old content</p>
+    </div>
+    <!--task8 html-->
+    <p class="text">Paragraph One</p>
+    <p class="text">Paragraph Two</p>
+    <p class="text">Paragraph Three</p>
+
+    <!--task9 html-->
+    <img id="profile" src="old.jpg" alt="Old profile image">
+
+
+    <!--task10 html-->
+    <a id="link" href="https://example.com">visit website</a>
+    <script>
+        //task1 java
+        let heading = document.getElementById("heading");
+        console.log(heading);
+        console.log(heading.textContent);
+
+        //task2 java
+        let descriptions = document.getElementsByClassName("description");
+        console.log("Number of paragraphs:", descriptions.length);
+        for (let i = 0; i < descriptions.length; i++) {
+            console.log(descriptions[i].textContent);
+        }
+
+
+        //task3 java
+        let listItems = document.getElementsByTagName("li");
+        console.log("Number of list items:", listItems.length);
+        for (let i = 0; i < listItems.length; i++) {
+            console.log(listItems[i].textContent);
+        }
+
+        //task4 java
+        let container = document.querySelector(".container");
+        console.log(container);
+        let headingg = document.querySelector(".container h2");
+        console.log(headingg);
+        let paragraph = document.querySelector(".container p");
+        console.log(paragraph);
+        //task5 java
+        let buttons = document.querySelectorAll(".btn");
+        buttons.forEach(function (button) {
+            console.log(button.textContent);
+        });
+
+        //task6 java
+        let heading1 = document.getElementById("title");
+        heading1.textContent = "Learning DOM manipulation";
+        console.log(heading1.textContent);
+
+        //task7 java
+        let content = document.getElementById("content");
+        content.innerHTML = `
+            <h1>Welcome to JavaScript</h1>
+            <p>Learning DOM manipulation is fun!</p>
+        `;
+        console.log(content.innerHTML);
+        //task8 java
+        let paragraphs = document.querySelectorAll(".text");
+        paragraphs.forEach(function (paragraph, index) {
+            paragraph.textContent = "JavaScript is powerful.";
+            if (index === 0) {
+                paragraph.style.backgroundColor = "red";
+            }
+            else if (index === 1) {
+                paragraph.style.backgroundColor = "yellow";
+            }
+            else {
+                paragraph.style.backgroundColor = "lightblue";
+            }
+
+        });
+        //task9 java
+        let image = document.getElementById("profile");
+        image.src = "img/wallpaperflare.com_wallpaper (5).jpg"
+        image.alt = "my profile picture"
+        image.style = "width: 200px"
+        //task10 java
+        let link = document.getElementById("link");
+        link.href = "https://google.com";
+        link.textContent = "visit google";
+        link.target = "_blank";
+        console.log(link);
+        console.log(link.href);
+        console.log(link.textContent);
+        console.log(link.target);
+ 
+    </script>
+</body>
+
+</html>

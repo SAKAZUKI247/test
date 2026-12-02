@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="text"/>
+    <p id="demo"></p>
+    <!-- <div id="demo" style="border: 2px solid grey; width: 200px; height: 100px;">This is a box</div>
+    <p id="text"></p>
+    <button id="count" style="height: 500px; width: 500px;">Count(0)</button> -->
+    <script>
+        // let demo = document.getElementById("demo");
+
+        // demo.addEventListener('mouseover', () => {
+        //     demo.textContent = "The mouse is in the box";
+        //     demo.style.ttransition = "1s";
+        // });
+
+        // demo.addEventListener('mouseout', () => {
+        //     demo.textContent = "The mouse is outside the box";
+        //     demo.style.ttransition = "1s";
+        // });
+        // demo.addEventListener('mouseleave', () => {
+        //     demo.textContent = "The mouse has left the box";
+        //     demo.style.ttransition = "1s";
+        // });
+        // demo.addEventListener('mouseenter', () => {
+        //     demo.textContent = "The mouse is in the box";
+        //     demo.style.ttransition = "1s";
+        // });
+        // demo.addEventListener('mousemove', () => {
+        //     demo.textContent = "The mouse is moving";
+        //     demo.style.ttransition = "1s";
+        // });
+        // demo.addEventListener('mouseup', () => {
+        //     demo.textContent = "The mouse is released";
+        //     demo.style.ttransition = "1s";
+        // });
+        // demo.addEventListener('mousedown', () => {
+        //     demo.textContent = "The mouse is pressed";
+        //     demo.style.ttransition = "1s";
+        // });
+
+
+
+
+
+        // let button = document.getElementById("count")
+        // let count = 0;
+
+
+        // button.addEventListener('pointerover', () => {
+        //     count++
+        //     button.textContent = `count ${count}`;
+        // });
+
+
+
+
+
+        // let text = document.getElementById("text");
+
+        // text.addEventListener("keydown", (e) => {
+        //     let demo = document.getElementById("demo");
+        //     demo.innerHTML = `You Pressed: ${e.key} key`
+        // })
+        document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+        console.log("Enter pressed ")
+        }
+
+        if (e.key === "Escape") {
+            console.log("Escape pressed")
+        }
+
+        if (e.key === " ") {
+            console.log("Space pressed");
+        }
+
+        if (e.key === "ArrowUp") console.log("Up arrow");
+        if (e.key === "ArrowDown") console.log("Down arrow");
+        if (e.key === "ArrowLeft") console.log("Left arrow");
+        if (e.key === "ArrowRight") console.log("Right arrow");
+
+        if (e.key === "a" || e.key === "A") {
+            console.log("Letter A pressed");
+        }
+
+        if (e.key >= "0" && e.key <= "9") {
+            console.log("Number pressed:", e.key);
+        }
+        });
+        document.getElementById("keydown" (e) => {
+            if (e.ctrlKey && e.key === "s") {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <!--task 1 html-->
+    <div id="box">hello world</div>
+    <!--task 2 html-->
+    <p id="message">welcome!</p>
+    <!--task 3 html-->
+    <div id="card" class="active featured"></div>
+
+    <!--task 4 html-->
+    <p id="info">this is some information</p>
+
+    <button onclick="hideElement()">Hide</button>
+    <button onclick="showElement()">Show</button>
+    <!--task 5 html-->
+    <p class="item">item one</p>
+    <p class="item">item two</p>
+    <p class="item">item three</p>
+
+    <script>
+        /* task 1 java */
+        let box = document.getElementById("box");
+        box.style.backgroundColor = "blue";
+        box.style.color = "white";
+        box.style.width = "200px";
+        box.style.height = "100px";
+        box.style.textAlign = "center";
+
+        /* task 2 java */
+        let message = document.getElementById("message");
+        message.classList.add("highlight");
+        console.log(message.classList);
+        message.classList.remove("highlight");
+        console.log(message.classList);
+        message.classList.toggle("highlight");
+        console.log(message.classList);
+
+        /* task 3 java */
+        let card = document.getElementById("card");
+        let hasActive = card.classList.contains("active");
+        console.log(hasActive);
+        card.classList.remove("featured");
+        card.classList.add("selected");
+        console.log(card.classList);
+
+        /* task 4 java */
+        function hideElement() {
+            document.getElementById("info").style.display = "none";
+        }
+        function showElement() {
+            document.getElementById("info").style.display = "block";
+        }
+        /* task 5 java */
+        const items = document.querySelectorAll('.item');
+        items.forEach(item => {
+            item.style.backgroundColor = 'yellow';
+            item.style.border = '1px solid black';
+            item.style.padding = '10px';
+        });
+    </Script>
+</body>
+
+</html>

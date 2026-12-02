@@ -1,0 +1,79 @@
+<!-- task 1 -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- task 1 html -->
+    <div id="container">
+        <p class="text">Paragraph 1</p>
+        <p class="text">Paragraph 2</p>
+        <span id="highlight">Important</span>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+    <!-- task 2 html -->
+    <h1 id="title">original title</h1>
+    <p id="description">original description</p>
+    <div id="content"></div>
+
+    <script>
+        // task 1 js
+        let container = document.getElementById("container");
+        console.log(container);
+        let paragraphs = document.getElementsByClassName("text");
+        console.log(paragraphs);
+        let firstParagraph = document.querySelector(".text");
+        console.log(firstParagraph);
+        let allParagraphs = document.querySelectorAll(".text");
+        console.log(allParagraphs);
+        let allSpans = document.getElementsByTagName("span");
+        console.log(allSpans);
+
+
+        //task 2 js
+        let title = document.getElementById("title");
+        title.textContent = "Welcome to JavaScript";
+        console.log(title.textContent);
+
+        let description = document.getElementById("description");
+        description.innerHTML = "<strong>This is the new description</strong>";
+        console.log(description.innerHTML);
+
+        let content = document.getElementById("content");
+        content.innerHTML = "This is the original content.";
+        content.innerHTML += " This is the appended content.";
+        console.log(content.innerHTML);
+        content.textContent = "";
+        console.log(content.textContent);
+
+    </script>
+
+</body>
+
+</html>
+

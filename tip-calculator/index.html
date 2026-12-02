@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | Tip calculator app</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1 class="logo">SPLI<br>TTER</h1>
+
+    <div class="container">
+      <section class="inputs">
+        <label for="bill" class="bill">Bill</label>
+        <div class="field">
+          <span class="icon">$</span>
+          <input id="bill" class="bill-inp" type="text" min="0" step="any" placeholder="0">
+        </div>
+
+        <h2 class="tip">Select Tip %</h2>
+        <div class="tips">
+          <button type="button" class="tip-btn" data-tip="5">5%</button>
+          <button type="button" class="tip-btn" data-tip="10">10%</button>
+          <button type="button" class="tip-btn" data-tip="15">15%</button>
+          <button type="button" class="tip-btn" data-tip="25">25%</button>
+          <button type="button" class="tip-btn" data-tip="50">50%</button>
+          <input id="custom" class="custom" type="number" min="0" step="any" placeholder="Custom" aria-label="Custom tip percent">
+        </div>
+
+        <div class="label-row">
+          <label for="people" class="ppl">Number of People</label>
+          <span id="error" class="error" hidden>Can't be zero</span>
+        </div>
+        <div class="field" id="people-field">
+          <span class="icon">#</span>
+          <input id="people" class="ppl-inp" type="number" min="1" step="1" placeholder="0">
+        </div>
+      </section>
+
+      <section class="sub-container">
+        <div class="row">
+          <div><p class="row-title">Tip Amount</p><p class="row-sub">/ person</p></div>
+          <p class="amount" id="tip-amount">$0.00</p>
+        </div>
+        <div class="row">
+          <div><p class="row-title">Total</p><p class="row-sub">/ person</p></div>
+          <p class="amount" id="total-amount">$0.00</p>
+        </div>
+        <button type="button" id="reset" class="reset" disabled>RESET</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

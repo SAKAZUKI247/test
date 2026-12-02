@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Digital Clock</title>
+    <link rel="stylesheet" href="digital-cllock.css">
+</head>
+
+<body>
+
+    <div class="clock">
+        <div>
+            <h1 id="day">MON</h1>
+            <p>DAY</p>
+        </div>
+
+        <div>
+            <h1 id="hours">00</h1>
+            <p>HOURS</p>
+        </div>
+
+        <div>
+            <h1 id="minutes">00</h1>
+            <p>MINUTES</p>
+        </div>
+
+        <div>
+            <h1 id="seconds">00</h1>
+            <p>SECONDS</p>
+        </div>
+    </div>
+
+    <script>
+        function clock() {
+            let now = new Date();
+
+            document.getElementById("day").innerHTML =
+                now.toLocaleDateString("en", { weekday: "short" }).toUpperCase();
+
+            document.getElementById("hours").innerHTML =
+                String(now.getHours()).padStart(2, "0");
+
+            document.getElementById("minutes").innerHTML =
+                String(now.getMinutes()).padStart(2, "0");
+
+            document.getElementById("seconds").innerHTML =
+                String(now.getSeconds()).padStart(2, "0");
+        }
+
+        setInterval(clock, 1000);
+        clock();
+    </script>
+</body>
+
+</html>

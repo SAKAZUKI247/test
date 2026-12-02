@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="container">
+        <div id="son"><img src="wallpaperflare.com_wallpaper (5).jpg" alt="" style="height: 300px; width: 380px;"></div>
+        <h1>Card 1</h1>
+        <p>This is the first card</p>
+        <button id="bu">Learn More</button>
+    </div>
+    <div id="container1">
+        <div id="son1"><img src="wallpaperflare.com_wallpaper (5).jpg" alt="" style="height: 300px; width: 380px;">
+        </div>
+        <h1>Card 2</h1>
+        <p>This is the second card</p>
+        <button id="bu1">Learn More</button>
+    </div>
+
+    <h2 id="counter">0</h2>
+
+    <button id="countBtn">Click Me</button>
+
+    <ul id="list"></ul>
+    <script>
+
+
+        let container = document.getElementById("container")
+        let container1 = document.getElementById("container1")
+        let son = document.getElementById("son")
+        let son1 = document.getElementById("son1")
+        let bu = document.getElementById("bu")
+        let bu1 = document.getElementById("bu1")
+
+        container.style.cssText = "height: 500px; width: 400px; border: 1px solid grey; padding: 20px; padding-right: 10px; margin-bottom: 10px;"
+        container1.style.cssText = "height: 500px; width: 400px; border: 1px solid grey; padding: 20px; padding-right: 10px;"
+        son.style.cssText = "height: 300px; width: 380px; border: 2px solid grey; "
+        son1.style.cssText = "height: 300px; width: 380px; border: 2px solid grey; "
+        bu.style.cssText = "height: 40px; width: 100px; background-color: rgb(8, 77, 48); color: white; border: none; border-radius: 7px;"
+        bu1.style.cssText = "height: 40px; width: 100px; background-color: rgb(8, 77, 48); color: white; border: none; border-radius: 7px;"
+
+
+
+        let count = 0;
+
+        let button = document.getElementById("countBtn");
+        let display = document.getElementById("counter");
+
+        button.addEventListener("click", function () {
+            count++;
+            display.textContent = count;
+        });
+
+        button.addEventListener("dblclick", function () {
+            count = 0;
+            display.textContent = count;
+        });
+
+        
+        
+        let un_list = ["apple", "onion", "meow", "donald"];
+        let list = document.getElementById("list");
+
+        un_list.forEach((element) => {
+            let listitem = document.createElement("li");
+            listitem.textContent = element;
+            list.appendChild(listitem)
+            console.log(element)
+        });
+
+
+        
+    </script>
+</body>
+
+</html>

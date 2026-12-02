@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="demo"></p>
+    <script>
+        // localStorage.setItem("name", "Tobi");
+        // localStorage.setItem("email", "example@gmail.com");
+
+        // let get = localStorage.getItem("name");
+        // console.log(get)
+
+        // let get2 = localStorage.getItem("email");
+        // console.log(get2)
+
+        // let keys = localStorage.key(0);
+        // console.log(keys);
+
+        // for (i = 0; i < localStorage.length; i++) {
+        //     let x = localStorage.key(i);
+        //     document.getElementById("demo").innerHTML += x;
+        // }
+
+        // let len = localStorage.length;
+        // console.log(len);
+
+        // let user = {
+        //     name: "Bella",
+        //     age: 25,
+        //     languages: ["JavaScript", "CSS", "HTML"],
+        // };
+
+        // localStorage.setItem("profile", JSON.stringify(user));
+
+        // let data = localStorage.getItem("profile");
+        // let predata = data ? JSON.parse(data) : null;
+        // console.log(predata.name);
+
+
+        let store = [
+            {
+                item1: "phone",
+                productno: "12302",
+
+            },
+
+
+            {
+                item2: "lambo",
+                productno: "60392",
+            },
+        ];
+        console.log(store)
+        sessionStorage.setItem("product", JSON.stringify(store));
+
+        let info = localStorage.getItem("product");
+        
+        let single = JSON.parse(info);
+        console.log(single[0]);
+        console.log(single[1]);
+
+        // let info = localStorage.getItem("product");
+        // let postmane = info ? JSON.parse(info) : null;
+        // console.log(postmane.item1);
+    </script>
+</body>
+
+</html>

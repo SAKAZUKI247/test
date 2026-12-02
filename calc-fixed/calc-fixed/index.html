@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="1">
+
+<!-- =====================================================================
+     HEAD: page info, font, and stylesheet
+     ===================================================================== -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Calculator app</title>
+
+  <!-- Font: League Spartan (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+  <!-- =====================================================================
+       CALCULATOR
+       ===================================================================== -->
+  <main class="calc">
+
+    <!-- ---------- HEADER: title + theme switch ---------- -->
+    <header class="calc__header">
+      <h1 class="calc__title">calc</h1>
+
+      <!-- Theme switch (3 radio buttons styled as a slider) -->
+      <div class="theme">
+        <span class="theme__label">Theme</span>
+        <fieldset class="switch">
+          <legend class="sr-only">Choose a colour theme</legend>
+          <div class="switch__nums" aria-hidden="true"><span>1</span><span>2</span><span>3</span></div>
+          <div class="switch__track">
+            <input type="radio" name="theme" id="theme-1" value="1" aria-label="Theme 1">
+            <input type="radio" name="theme" id="theme-2" value="2" aria-label="Theme 2">
+            <input type="radio" name="theme" id="theme-3" value="3" aria-label="Theme 3">
+            <span class="switch__thumb" aria-hidden="true"></span>
+          </div>
+        </fieldset>
+      </div>
+    </header>
+
+    <!-- ---------- SCREEN: shows the numbers ---------- -->
+    <section class="screen" aria-label="Calculator display">
+      <output class="screen__value" id="display" aria-live="polite">0</output>
+    </section>
+
+    <!-- ---------- KEYPAD: all the buttons ---------- -->
+    <section class="keypad" id="keypad" aria-label="Calculator keys">
+
+      <!-- Row 1 -->
+      <button class="key key--num" data-num="7" data-key="7">7</button>
+      <button class="key key--num" data-num="8" data-key="8">8</button>
+      <button class="key key--num" data-num="9" data-key="9">9</button>
+      <button class="key key--sec" data-action="del" data-key="Backspace" aria-label="Delete last digit">DEL</button>
+
+      <!-- Row 2 -->
+      <button class="key key--num" data-num="4" data-key="4">4</button>
+      <button class="key key--num" data-num="5" data-key="5">5</button>
+      <button class="key key--num" data-num="6" data-key="6">6</button>
+      <button class="key key--num" data-op="+" data-key="+" aria-label="Plus">+</button>
+
+      <!-- Row 3 -->
+      <button class="key key--num" data-num="1" data-key="1">1</button>
+      <button class="key key--num" data-num="2" data-key="2">2</button>
+      <button class="key key--num" data-num="3" data-key="3">3</button>
+      <button class="key key--num" data-op="-" data-key="-" aria-label="Minus">-</button>
+
+      <!-- Row 4 -->
+      <button class="key key--num" data-dot data-key=". ," aria-label="Decimal point">.</button>
+      <button class="key key--num" data-num="0" data-key="0">0</button>
+      <button class="key key--num" data-op="/" data-key="/" aria-label="Divide">/</button>
+      <button class="key key--num" data-op="*" data-key="* x X" aria-label="Multiply">x</button>
+
+      <!-- Row 5 (these two are wide) -->
+      <button class="key key--sec key--wide" data-action="reset" data-key="Escape Delete">RESET</button>
+      <button class="key key--eq key--wide" data-action="equals" data-key="Enter =" aria-label="Equals">=</button>
+    </section>
+  </main>
+
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Your Name Here</a>.
+  </footer>
+
+
+  <script>
+
+    /* ================= 1. SETTINGS ================= */
+    const MAX_DIGITS = 15;   // longest number the user can type
+
+    // Symbols shown on the screen for each operator
+    const SYMBOLS = { "+": "+", "-": "\u2212", "*": "\u00d7", "/": "\u00f7" };
+
+
+    /* ================= 2. CALCULATOR ENGINE =================
+       Numbers are kept as strings while typing so things like
+       "0.50" or "5." show exactly as the user typed them. */
+    const calc = {
+      cur: "",        // number being typed (or the last result)
+      prev: null,     // stored first number
+      op: null,       // chosen operator: + - * /
+      fresh: false,   // true right after "=" so the next digit starts a new number
+      error: false,   // true after something like dividing by zero
+
+      // ----- RESET: clear everything -----
+      reset() { this.cur = ""; this.prev = null; this.op = null; this.fresh = false; this.error = false; },
+
+      // ----- Add a digit (0-9) -----
+      digit(d) {
+        if (this.error) this.reset();
+        if (this.fresh) { this.cur = ""; this.fresh = false; }
+        if (this.cur.replace(/[-.]/g, "").length >= MAX_DIGITS) return;
+        if (this.cur === "0") this.cur = d;
+        else if (this.cur === "-0") this.cur = "-" + d;
+        else this.cur += d;
+      },
+
+      // ----- Add a decimal point (only one allowed) -----
+      dot() {
+        if (this.error) this.reset();
+        if (this.fresh) { this.cur = ""; this.fresh = false; }
+        if (this.cur.includes(".")) return;
+        this.cur += (this.cur === "" || this.cur === "-") ? "0." : ".";
+      },
+
+      // ----- Choose an operator (+ - * /) -----
+      operator(o) {
+        if (this.error) return;
+        if (this.cur === "" || this.cur === "-") {
+          if (this.prev === null && o === "-" && this.cur === "") this.cur = "-";   // allow a leading minus
+          else if (this.prev !== null) this.op = o;                                 // swap the operator
+          return;
+        }
+        if (this.prev !== null && this.op) {          // chaining: 2 + 3 + ...
+          const r = compute(this.prev, this.cur, this.op);
+          if (r === null) return this.fail();
+          this.prev = r;
+        } else {
+          this.prev = this.cur;
+        }
+        this.op = o;
+        this.cur = "";
+        this.fresh = false;
+      },
+
+      // ----- Equals: work out the answer -----
+      equals() {
+        if (this.error || this.prev === null || !this.op || this.cur === "" || this.cur === "-") return;
+        const r = compute(this.prev, this.cur, this.op);
+        if (r === null) return this.fail();
+        this.cur = r; this.prev = null; this.op = null; this.fresh = true;
+      },
+
+      // ----- DEL: remove the last character -----
+      del() {
+        if (this.error) return this.reset();
+        this.fresh = false;
+        if (this.cur === "" && this.op) {      // nothing typed after the operator, so remove the operator
+          this.cur = this.prev; this.prev = null; this.op = null;
+          return;
+        }
+        this.cur = this.cur.slice(0, -1);
+        if (this.cur === "-") this.cur = "";
+      },
+
+      // ----- Something went wrong (e.g. divide by zero) -----
+      fail() { this.reset(); this.error = true; },
+
+      // ----- What should the screen show right now? -----
+      // Example: after typing 12, +, 3 the screen shows "12 + 3"
+      text() {
+        if (this.error) return "Error";
+        const typed = this.cur !== "" ? format(this.cur) : "";
+        if (this.prev !== null && this.op) {
+          return format(this.prev) + " " + SYMBOLS[this.op] + (typed ? " " + typed : "");
+        }
+        return typed || "0";
+      }
+    };
+
+
+    /* ================= 3. HELPER FUNCTIONS ================= */
+
+    // Does the maths for two numbers. Returns null on error (e.g. divide by zero)
+    function compute(a, b, op) {
+      a = parseFloat(a); b = parseFloat(b);
+      let r;
+      if (op === "+") r = a + b;
+      else if (op === "-") r = a - b;
+      else if (op === "*") r = a * b;
+      else { if (b === 0) return null; r = a / b; }
+      if (!isFinite(r)) return null;
+      return String(parseFloat(r.toPrecision(12)));   // fixes 0.1 + 0.2 = 0.30000000000000004
+    }
+
+    // Adds commas to big numbers: 1000000.5 -> 1,000,000.5
+    function format(s) {
+      if (/e/i.test(s)) return s;
+      const neg = s.startsWith("-");
+      const [int, dec] = s.replace("-", "").split(".");
+      const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      return (neg ? "-" : "") + grouped + (dec !== undefined ? "." + dec : "");
+    }
+
+
+    /* ================= 4. DISPLAY & BUTTON HANDLING ================= */
+    if (typeof document !== "undefined") {
+      let display = document.getElementById("display");
+      const keypad = document.getElementById("keypad");
+
+      // Update the screen (and shrink the text for long numbers)
+      function render() {
+        const t = calc.text();
+        display.textContent = t;
+        display.dataset.size = t.length > 26 ? "xxlong" : t.length > 16 ? "xlong" : t.length > 11 ? "long" : "";
+      }
+
+      // Decide what a pressed button should do
+      function press(btn) {
+        const d = btn.dataset;
+        if (d.num !== undefined) calc.digit(d.num);
+        else if (d.dot !== undefined) calc.dot();
+        else if (d.op) calc.operator(d.op);
+        else if (d.action === "del") calc.del();
+        else if (d.action === "reset") calc.reset();
+        else if (d.action === "equals") calc.equals();
+        render();
+      }
+
+
+
+      // Mouse / touch clicks on the on-screen buttons
+      keypad.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (btn) press(btn);
+      });
+
+
+      /* ================= 5. KEYBOARD SUPPORT ================= */
+
+      // Build a lookup: keyboard key -> on-screen button
+      const keyMap = {};
+      keypad.querySelectorAll("button[data-key]").forEach((b) =>
+        b.dataset.key.split(" ").forEach((k) => (keyMap[k] = b))
+      );
+
+      // Typing on the keyboard presses the matching button
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const btn = keyMap[e.key];
+        if (!btn) return;
+        e.preventDefault();                       // stops "/" quick-find and double-click on Enter
+        press(btn);
+        btn.classList.add("is-pressed");          // shows the pressed look
+        setTimeout(() => btn.classList.remove("is-pressed"), 120);
+      });
+
+
+      /* ================= 6. THEME SWITCHER ================= */
+      const root = document.documentElement;
+      const radios = document.querySelectorAll('input[name="theme"]');
+
+      // Apply a theme (and save it in the browser if the user picked it)
+      function setTheme(n, save) {
+        root.dataset.theme = n;
+        radios.forEach((r) => (r.checked = r.value === n));
+        if (save) { try { localStorage.setItem("calc-theme", n); } catch (_) { } }
+      }
+
+      // On load: use the saved theme, otherwise follow the device (light -> 2, dark -> 1)
+      let saved = null;
+      try { saved = localStorage.getItem("calc-theme"); } catch (_) { }
+      const prefersLight = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches;
+      setTheme(["1", "2", "3"].includes(saved) ? saved : prefersLight ? "2" : "1", false);
+
+      // When the user clicks a theme
+      radios.forEach((r) => r.addEventListener("change", () => setTheme(r.value, true)));
+
+      // First draw of the screen
+      render();
+    }
+
+  </script>
+</body>
+
+</html>
